@@ -1,6 +1,6 @@
 import { useActor } from "@/hooks/useActor";
 import { useInternetIdentity } from "@/hooks/useInternetIdentity";
-import { ArrowLeft, UserCircle } from "lucide-react";
+import { ArrowLeft, Gift, UserCircle } from "lucide-react";
 import { motion } from "motion/react";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
@@ -23,6 +23,7 @@ export default function SignupPage({
   const { login, isLoggingIn, identity } = useInternetIdentity();
   const { actor } = useActor();
   const [name, setName] = useState("");
+  const [referralCode, setReferralCode] = useState("");
   const [captcha] = useState(() => generateCaptcha());
   const [captchaInput, setCaptchaInput] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -64,6 +65,22 @@ export default function SignupPage({
     setIsSubmitting(true);
     try {
       await actor.saveCallerUserProfile({ name: name.trim() });
+
+      // Apply referral code if provided (non-blocking)
+      const trimmedCode = referralCode.trim();
+      if (trimmedCode) {
+        try {
+          await (
+            actor as unknown as {
+              applyReferralCode(code: string): Promise<string>;
+            }
+          ).applyReferralCode(trimmedCode);
+          toast.success("Referral code applied!");
+        } catch (_err) {
+          toast.error("Invalid referral code — skipped.");
+        }
+      }
+
       toast.success(`Welcome to Binpur Khobor, ${name.trim()}!`);
       onProfileCreated?.(name.trim());
     } catch (_err) {
@@ -168,6 +185,34 @@ export default function SignupPage({
               </p>
             )}
           </div>
+
+          {/* Referral Code (optional) */}
+          {isProfileCreationMode && (
+            <div className="mb-4">
+              <label
+                htmlFor="signup-referral"
+                className="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2 flex items-center gap-1.5"
+              >
+                <Gift className="w-3.5 h-3.5 text-amber-400" />
+                Referral Code{" "}
+                <span className="normal-case text-gray-500 font-normal">
+                  (optional)
+                </span>
+              </label>
+              <input
+                id="signup-referral"
+                type="text"
+                value={referralCode}
+                onChange={(e) => setReferralCode(e.target.value.toUpperCase())}
+                placeholder="e.g. BK1234"
+                className="w-full bg-gray-800 border border-gray-700 text-white placeholder-gray-500 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent tracking-widest uppercase"
+                data-ocid="signup.referral.input"
+              />
+              <p className="text-gray-500 text-[10px] mt-1">
+                Enter a friend&apos;s referral code to link your account
+              </p>
+            </div>
+          )}
 
           {/* Captcha */}
           <div className="bg-gray-800/60 rounded-xl p-4 mb-5 border border-gray-700">

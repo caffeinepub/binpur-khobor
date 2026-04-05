@@ -10,6 +10,7 @@ import {
   Bell,
   Gift,
   LogOut,
+  MessageCircle,
   MoreVertical,
   Package,
   Star,
@@ -72,6 +73,15 @@ export default function TopNavbar({
         <button
           type="button"
           className="p-2 rounded-full hover:bg-muted transition-colors"
+          aria-label="Messages"
+          onClick={() => setActivePage("chat")}
+          data-ocid="topnav.chat.button"
+        >
+          <MessageCircle className="w-5 h-5 text-foreground" />
+        </button>
+        <button
+          type="button"
+          className="p-2 rounded-full hover:bg-muted transition-colors"
           aria-label="My Orders"
           onClick={() => setActivePage("orders")}
           data-ocid="topnav.orders.button"
@@ -82,7 +92,7 @@ export default function TopNavbar({
           type="button"
           className="p-2 rounded-full hover:bg-muted transition-colors"
           aria-label="Delivery Partner"
-          onClick={() => setActivePage("delivery")}
+          onClick={() => setActivePage("delivery-login")}
           data-ocid="topnav.delivery.button"
         >
           <Truck className="w-5 h-5 text-foreground" />

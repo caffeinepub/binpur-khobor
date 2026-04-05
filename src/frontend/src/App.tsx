@@ -5,7 +5,10 @@ import { Toaster } from "@/components/ui/sonner";
 import { useActor } from "@/hooks/useActor";
 import { useInternetIdentity } from "@/hooks/useInternetIdentity";
 import AdminPage from "@/pages/AdminPage";
+import ChatPage from "@/pages/ChatPage";
 import DeliveryDashboard from "@/pages/DeliveryDashboard";
+import DeliveryLoginPage from "@/pages/DeliveryLoginPage";
+import DeliveryRegisterPage from "@/pages/DeliveryRegisterPage";
 import FoodPage from "@/pages/FoodPage";
 import HelpPage from "@/pages/HelpPage";
 import HomePage from "@/pages/HomePage";
@@ -16,6 +19,7 @@ import ReelsPage from "@/pages/ReelsPage";
 import SignupPage from "@/pages/SignupPage";
 import StorePage from "@/pages/StorePage";
 import type { Page } from "@/types";
+import type { Principal } from "@icp-sdk/core/principal";
 import { useCallback, useEffect, useState } from "react";
 
 type AuthView = "login" | "signup" | "help";
@@ -30,6 +34,7 @@ export default function App() {
   const [isAdmin, setIsAdmin] = useState(false);
   const [userName, setUserName] = useState("");
   const [profileLoading, setProfileLoading] = useState(false);
+  const [chatRecipient, setChatRecipient] = useState<Principal | null>(null);
 
   const loadProfile = useCallback(async () => {
     if (!actor || !identity) return;
@@ -62,6 +67,11 @@ export default function App() {
       setUserName("");
     }
   }, [identity, actor, isInitializing, loadProfile]);
+
+  const handleMessageUser = useCallback((userId: Principal) => {
+    setChatRecipient(userId);
+    setActivePage("chat");
+  }, []);
 
   // Show loading while initializing
   if (isInitializing) {
@@ -164,14 +174,27 @@ export default function App() {
             setActivePage={setActivePage}
             isAdmin={isAdmin}
             userName={userName}
+            onMessageUser={handleMessageUser}
           />
         );
       case "orders":
         return <OrdersPage setActivePage={setActivePage} />;
       case "delivery":
         return <DeliveryDashboard setActivePage={setActivePage} />;
+      case "delivery-login":
+        return <DeliveryLoginPage setActivePage={setActivePage} />;
+      case "delivery-register":
+        return <DeliveryRegisterPage setActivePage={setActivePage} />;
       case "admin":
         return <AdminPage setActivePage={setActivePage} />;
+      case "chat":
+        return (
+          <ChatPage
+            setActivePage={setActivePage}
+            initialRecipient={chatRecipient}
+            onClearRecipient={() => setChatRecipient(null)}
+          />
+        );
       default:
         return (
           <HomePage

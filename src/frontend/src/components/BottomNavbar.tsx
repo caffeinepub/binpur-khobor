@@ -1,6 +1,5 @@
 import type { Page } from "@/types";
-import { Film, Home, Package, PlusCircle, User } from "lucide-react";
-import { toast } from "sonner";
+import { Film, Home, MessageCircle, PlusCircle, User } from "lucide-react";
 
 interface BottomNavbarProps {
   activePage: Page;
@@ -13,14 +12,12 @@ export default function BottomNavbar({
   setActivePage,
   setCreateOpen,
 }: BottomNavbarProps) {
-  const comingSoon = (label: string) => toast.info(`${label} coming soon!`);
-
   return (
     <nav className="flex items-center justify-around px-2 py-2 bg-card border-t border-border flex-shrink-0">
       <button
         type="button"
         onClick={() => setActivePage("home")}
-        className={`flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl transition-colors min-w-[56px] ${
+        className={`flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl transition-colors min-w-[52px] ${
           activePage === "home" ? "text-primary" : "text-muted-foreground"
         }`}
         data-ocid="bottomnav.home.tab"
@@ -31,8 +28,8 @@ export default function BottomNavbar({
 
       <button
         type="button"
-        onClick={() => comingSoon("Reels")}
-        className={`flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl transition-colors min-w-[56px] ${
+        onClick={() => setActivePage("reels")}
+        className={`flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl transition-colors min-w-[52px] ${
           activePage === "reels" ? "text-primary" : "text-muted-foreground"
         }`}
         data-ocid="bottomnav.reels.tab"
@@ -53,20 +50,20 @@ export default function BottomNavbar({
 
       <button
         type="button"
-        onClick={() => comingSoon("Orders")}
-        className={`flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl transition-colors min-w-[56px] ${
-          activePage === "orders" ? "text-primary" : "text-muted-foreground"
+        onClick={() => setActivePage("chat")}
+        className={`flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl transition-colors min-w-[52px] relative ${
+          activePage === "chat" ? "text-primary" : "text-muted-foreground"
         }`}
-        data-ocid="bottomnav.orders.tab"
+        data-ocid="bottomnav.chat.tab"
       >
-        <Package className="w-5 h-5" />
-        <span className="text-[10px] font-semibold">Orders</span>
+        <MessageCircle className="w-5 h-5" />
+        <span className="text-[10px] font-semibold">Chat</span>
       </button>
 
       <button
         type="button"
         onClick={() => setActivePage("profile")}
-        className={`flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl transition-colors min-w-[56px] ${
+        className={`flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl transition-colors min-w-[52px] ${
           activePage === "profile" ? "text-primary" : "text-muted-foreground"
         }`}
         data-ocid="bottomnav.profile.tab"

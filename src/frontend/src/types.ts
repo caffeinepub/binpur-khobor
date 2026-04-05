@@ -6,4 +6,7 @@ export type Page =
   | "profile"
   | "orders"
   | "delivery"
-  | "admin";
+  | "delivery-register"
+  | "delivery-login"
+  | "admin"
+  | "chat";
